@@ -5,11 +5,12 @@ module GitSummarizer
     end
 
     def self.file_count
-      sh("find . -type f -name '*.rb' -o -name '*.md' -o -name '*.txt' | wc -l").to_i
+      sh("find . -type f \\( -name '*.rb' -o -name '*.md' -o -name '*.txt' \\) | wc -l").to_i
     end
 
     def self.line_count
-      sh("find . -type f -name '*.rb' -o -name '*.md' -o -name '*.txt' | xargs wc -l | tail -1 | awk '{print $1}'").to_i
+      result = sh("find . -type f \\( -name '*.rb' -o -name '*.md' -o -name '*.txt' \\) | xargs wc -l | tail -1")
+      result.split.first.to_i
     end
 
     def self.last_commit
