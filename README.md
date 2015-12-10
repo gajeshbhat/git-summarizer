@@ -39,7 +39,17 @@ This will display:
 Run tests with:
 
 ```bash
+rake test
+# or
 ruby test/test_smoke.rb
+```
+
+Run the tool directly:
+
+```bash
+rake run
+# or
+ruby bin/git-summarizer
 ```
 
 ## License
