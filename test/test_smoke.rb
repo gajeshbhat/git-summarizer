@@ -33,4 +33,16 @@ class TestSmoke < Minitest::Test
   def test_in_git_repo_detection
     assert GitSummarizer::Util.in_git_repo?, "Should detect we're in a git repo"
   end
+
+  def test_json_output
+    output = `ruby bin/git-summarizer --json`
+    require 'json'
+    data = JSON.parse(output)
+    assert data.key?("version")
+    assert data.key?("repository")
+    assert data["repository"].key?("files")
+    assert data["repository"].key?("lines")
+    assert data["repository"].key?("last_commit")
+    assert data.key?("generated_at")
+  end
 end

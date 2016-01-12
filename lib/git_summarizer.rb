@@ -1,5 +1,6 @@
 require_relative 'git_summarizer/version'
 require_relative 'git_summarizer/util'
+require_relative 'git_summarizer/reporters/json'
 
 module GitSummarizer
   class CLI
@@ -19,12 +20,23 @@ module GitSummarizer
         exit 1
       end
 
-      puts "Git Repository Summary"
-      puts "====================="
-      puts "Version: #{VERSION}"
-      puts "Files: #{Util.file_count}"
-      puts "Lines: #{Util.line_count}"
-      puts "Last commit: #{Util.last_commit}"
+      data = {
+        version: VERSION,
+        files: Util.file_count,
+        lines: Util.line_count,
+        last_commit: Util.last_commit
+      }
+
+      if args.include?('--json')
+        puts Reporters::JSON.generate(data)
+      else
+        puts "Git Repository Summary"
+        puts "====================="
+        puts "Version: #{data[:version]}"
+        puts "Files: #{data[:files]}"
+        puts "Lines: #{data[:lines]}"
+        puts "Last commit: #{data[:last_commit]}"
+      end
     end
 
     private
@@ -39,6 +51,7 @@ module GitSummarizer
         Options:
           -h, --help     Show this help message
           -v, --version  Show version
+          --json         Output summary in JSON format
       HELP
     end
   end
