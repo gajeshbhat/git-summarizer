@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.0] - 2016-01-12
+
+### Added
+- JSON output support with --json flag
+- Reporters::JSON class for structured output
+- Timestamp in JSON output
+- Comprehensive integration test suite with temporary repositories
+
+### Changed
+- Refactored CLI class for better modularity and maintainability
+- Improved error handling in Util module
+- Enhanced shell command execution with better error handling
+
 ## [0.1.0] - 2015-10-15
 
 ### Added
