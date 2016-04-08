@@ -20,14 +20,43 @@ ruby bin/git-summarizer
 
 This will display:
 - Version information
-- File count
-- Line count  
+- File count (Ruby, Markdown, and text files)
+- Line count
 - Last commit information
+
+### Output Formats
+
+**Text Output (default):**
+```
+Git Repository Summary
+=====================
+Version: 0.2.0
+Files: 9
+Lines: 383
+Last commit: c9793a4 refactor: improve CLI architecture...
+```
+
+**JSON Output:**
+```bash
+ruby bin/git-summarizer --json
+```
+```json
+{
+  "version": "0.2.0",
+  "repository": {
+    "files": 9,
+    "lines": 383,
+    "last_commit": "c9793a4 refactor: improve CLI architecture..."
+  },
+  "generated_at": "2016-04-01 12:00:00"
+}
+```
 
 ## Options
 
 - `--help`, `-h`: Show help message
 - `--version`, `-v`: Show version
+- `--json`: Output summary in JSON format
 
 ## Requirements
 
