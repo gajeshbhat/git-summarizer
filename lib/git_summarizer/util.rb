@@ -6,7 +6,7 @@ module GitSummarizer
     end
 
     def self.file_count
-      result = sh("find . -type f \\( -name '*.rb' -o -name '*.md' -o -name '*.txt' \\) | wc -l")
+      result = sh("find . -type f \\( -name '*.rb' -o -name '*.md' -o -name '*.txt' \\) 2>/dev/null | wc -l")
       result.to_i
     end
 
