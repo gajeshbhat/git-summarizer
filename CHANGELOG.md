@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.0] - 2016-06-15
+
+### Added
+- Code quality tools with RuboCop configuration
+- Quality rake task combining tests and linting
+- Better cross-platform compatibility
+
+### Changed
+- Stable API - ready for production use
+- Enhanced documentation with output examples
+- Improved error handling throughout
+
 ## [0.2.0] - 2016-01-12
 
 ### Added

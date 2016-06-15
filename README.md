@@ -2,6 +2,9 @@
 
 A simple Ruby CLI tool to summarize git repositories.
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/gajeshbhat/git-summarizer)
+[![Ruby](https://img.shields.io/badge/ruby-2.0%2B-red.svg)](https://www.ruby-lang.org/)
+
 ## Installation
 
 Clone this repository and run:

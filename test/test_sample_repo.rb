@@ -42,7 +42,7 @@ class TestSampleRepo < Minitest::Test
     output = `ruby bin/git-summarizer`
     
     assert_includes output, "Git Repository Summary"
-    assert_includes output, "Version: 0.2.0"
+    assert_includes output, "Version: 1.0.0"
     assert_includes output, "Files:"
     assert_includes output, "Lines:"
     assert_includes output, "Last commit:"
@@ -59,7 +59,7 @@ class TestSampleRepo < Minitest::Test
     require 'json'
     data = JSON.parse(output)
     
-    assert_equal "0.2.0", data["version"]
+    assert_equal "1.0.0", data["version"]
     assert data["repository"]["files"] > 0
     assert data["repository"]["lines"] > 0
     assert_includes data["repository"]["last_commit"], "Initial commit"
